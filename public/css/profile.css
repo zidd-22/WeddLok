@@ -1,0 +1,300 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #ffe5e5;
+}
+
+header {
+  background: #a00000;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+header span {
+  font-size: 14px;
+  color: #ddd;
+  text-align: center;
+}
+
+.back-btn {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* PROFILE INFO & STATS IN ONE CONTAINER */
+.profile-main-container {
+  max-width: 800px;
+  margin: 30px auto 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 24px 12px 24px 12px;
+}
+
+/* Profile Section */
+.profile-container {
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  margin: 0 auto;
+  color: white;
+  font-weight: bold;
+  background: #eb2323;
+  text-transform: uppercase;
+  user-select: none;
+
+}
+
+.member-badge {
+  background: #007bff;
+  color: white;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.username {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.email {
+  font-size: 14px;
+  color: gray;
+  margin-top: 10px;
+}
+
+.joined {
+  font-size: 13px;
+  color: #444;
+  margin-top: 10px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 40px 20px 10px 0;
+  gap: 10px;
+}
+
+/* Statistik Section */
+.statistik {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.statistik .item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 14px;
+}
+
+.highlight {
+  color: green;
+  font-weight: bold;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  margin: 20px;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.tab.active {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Content */
+.tab-content {
+  display: none;
+  margin: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: background 0.3s, opacity 0.4s, transform 0.4s;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.tab-content.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInUp 0.4s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab content transparan khusus untuk aktivitas */
+#aktivitas.tab-content.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.info-item {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.achievement {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.achievement .badge {
+  background: #007bff;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.personal-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-group.full {
+  grid-column: span 2;
+}
+
+.info-group label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.info-group input {
+  padding: 8px;
+  border: none;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #444;
+}
+
+.activity-box {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.empty-booking {
+  text-align: center;
+  color: gray;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.achievement-card {
+  background: #eaf7ff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: inline-block;
+  text-align: left;
+}
+
+.achievement-card .title {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.achievement-card .subtitle {
+  font-size: 12px;
+  color: #555;
+}
+
+.tab-content-activity {
+  margin-left: auto;
+  margin-right: auto;
+  fill-opacity: 0;
+}
+
+.statistik,
+.tabs,
+.tab-content {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}

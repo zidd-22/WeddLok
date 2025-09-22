@@ -1,0 +1,4 @@
+- [ ] Pindahkan modal KTP ke luar blok kondisional agar selalu tersedia
+- [ ] Ubah onclick tombol "Cek Gambar KTP" di bagian Venue untuk membuka modal alih-alih window.open
+- [ ] Pastikan modal menggunakan $ktp_url yang sama
+- [ ] Hapus atau sesuaikan tombol duplikat di bagian Pemesan jika diperlukan

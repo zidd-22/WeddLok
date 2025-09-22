@@ -1,0 +1,5 @@
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background-color: #9f1239; border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+select, input { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+select:focus, input:focus { outline: none; border-color: #dc2626; box-shadow: 0 0 3px 1px #dc2626; }

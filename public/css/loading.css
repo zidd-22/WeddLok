@@ -1,0 +1,68 @@
+    body {
+        margin: 0;
+        padding: 0;
+        background: #FFDFDF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    /* Logo besar + animasi */
+    .loading-container img {
+        width: 30px;
+        height: auto;
+        animation: logoSequence 2s ease-out forwards;
+    }
+
+    @keyframes logoSequence {
+        0% { transform: translateY(200px) scale(0.9); }
+        50% { transform: translateY(0) scale(1.05); }
+        65% { transform: translateY(-20px) scale(1); }
+        85% { transform: translateY(15px) scale(1.02); } /* turun kuat */
+        100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Emoji hati */
+    .heart {
+    position: absolute;
+    font-size: 18px; /* diperkecil dari 28px menjadi 18px */
+    opacity: 0;
+    animation: heartUp 1s ease-out forwards;
+    animation-delay: 1.2s; /* muncul saat logo di atas */
+    }
+
+    @keyframes heartUp {
+        0% { transform: translateY(0) scale(1); opacity: 0; }
+        20% { opacity: 1; }
+        80% { transform: translateY(-50px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+    }
+
+    /* Teks lebih dekat + keluar kuat */
+    .loading-text {
+    position: absolute;
+    top: 60px; /* tambah jarak dari logo, sebelumnya 92% */
+    font-size: 32px;
+    font-weight: bold;
+    color: #800000;
+    opacity: 0;
+    animation: textPop 0.6s ease-out forwards;
+    animation-delay: 1.5s; /* sinkron dengan turunnya logo */
+    }
+
+    @keyframes textPop {
+        0% { transform: translateY(-15px) scale(0.9); opacity: 0; }
+        50% { transform: translateY(10px) scale(1.1); opacity: 1; }
+        70% { transform: translateY(-5px) scale(0.98); }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+    }

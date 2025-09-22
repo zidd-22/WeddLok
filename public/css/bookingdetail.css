@@ -1,0 +1,73 @@
+:root{
+  --rose:#F8E9EE;
+  --rose-2:#F4DCE5;
+  --wine:#7A0C2E;
+  --blush:#E08BA3;
+  --gold:#C6A560;
+  --text:#3A2B2B;
+  --white:#ffffff;
+  --card:#fff7fa;
+  --success:#2e7d32;
+  --danger:#c62828;
+  --shadow: 0 10px 30px rgba(122,12,46,.12);
+  --radius: 18px;
+  --content-max: 1200px;
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #34D399;
+  border-radius: 10px;
+}
+
+/* Custom radio style */
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #f3f4f6;
+  margin: 0 0.5em 0 0;
+  font: inherit;
+  color: green;
+  width: 1em;
+  height: 1em;
+  border: 2px solid #9ca3af; /* Tailwind gray-400 */
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+}
+input[type="radio"]:checked::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 0.2em;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background-color: #16a34a; /* Tailwind green-600 */
+}
+input[type="radio"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #6ee7b7; /* Tailwind green-300 */
+}
+
+/* Scroll container for smaller screens */
+.horizontal-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Background from dashboard */
+body {
+  background:
+    radial-gradient(1000px 500px at 100% -10%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(255,255,255,.6), transparent 60%),
+    linear-gradient(180deg, var(--rose) 0%, var(--rose-2) 100%);
+  background-attachment: fixed;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+}

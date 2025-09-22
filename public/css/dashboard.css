@@ -1,0 +1,472 @@
+:root{ --maroon:#800000; --bg:#FFDFDF; }
+/* --- Align venue cards spacing with About section --- */
+:root {
+  /* Shared content width and horizontal padding to match .about-section */
+  --content-max: 900px;
+  --content-hpad: 40px;
+}
+body{ background:var(--bg); }
+
+/* ===== HEADER MAROON ===== */
+.header-wedd{
+  background:var(--maroon);
+  color:#fff;
+  padding:16px 12px 18px;
+}
+.header-grid{
+  width:min(1100px,94vw);
+  margin:0 auto;
+  display:grid;
+  row-gap:12px;
+}
+.brand{
+  font-weight:800;
+  font-size:1.7rem;
+  letter-spacing:.2px;
+}
+
+/* Search bar tengah */
+.search-wrap{
+  width:min(720px,100%);
+  margin:0 auto;
+}
+.search-input.input-group{
+  background:#fff;
+  border-radius:999px;
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.08) inset;
+}
+.search-input .form-control{
+  border:0; outline:0; background:transparent;
+}
+.search-input .input-group-text{
+  background:#fff; border:0; color:#6c757d;
+}
+
+/* Filter cepat */
+.filter-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.chip{
+  border:0; border-radius:999px; padding:6px 14px; background:#fff;
+  color:#212529; font-size:14px; box-shadow:0 1px 0 rgba(0,0,0,.06);
+}
+.chip:active{ transform:scale(.98); }
+.btn-filter{
+  background:#fff; color:var(--maroon); border:1px solid #fff; font-weight:600;
+}
+.btn-filter:hover{ background:transparent; color:#fff; border-color:#fff; }
+
+/* Responsif kecil */
+@media (max-width:576px){
+  .brand{ font-size:1.4rem; }
+}
+
+/* Popup overlay */
+.overlay-login,
+.overlay-register {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.3);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Popup box */
+.popup-login,
+.popup-register {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 32px 28px 24px 28px;
+  min-width: 320px;
+  max-width: 90vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.popup-login img,
+.popup-register img {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+}
+
+.popup-login h2,
+.popup-register h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--maroon, #800000);
+  font-weight: bold;
+}
+
+.popup-login p,
+.popup-register p {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  color: #555;
+  text-align: center;
+}
+
+.popup-login form,
+.popup-register form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.popup-login input,
+.popup-register input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.popup-login button[type="submit"],
+.popup-register button[type="submit"] {
+  background: var(--maroon, #800000);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 0;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.close-btn-login,
+.close-btn-register {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #e60000;
+  cursor: pointer;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+}
+.close-btn-login:hover,
+.close-btn-register:hover {
+  background: #ffeaea;
+}
+
+.popup-login a,
+.popup-register a {
+  color: var(--maroon, #800000);
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Perkecil tombol X pada popup login */
+.close-btn-login {
+    position: absolute;
+  font-size: 30px;
+  color: #e60000;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 8px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 10;
+  transition: background 0.2s;
+}
+.close-btn-login:hover {
+  background: #ffeaea;
+}
+
+/* Venue Card Style (sama seperti adminpanel) */
+.venue-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  transition: transform .2s;
+  position: relative;
+  background: #fff;
+}
+.venue-card:hover {
+  transform: translateY(-5px);
+}
+.venue-card img {
+  width: 100%;
+  height: 200px;       /* default desktop */
+  object-fit: cover;
+}
+@media (max-width: 768px) {
+  .venue-card img {
+    height: 150px;   /* tampilan tablet/HP */
+  }
+}
+.rating-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f7b500;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 2;
+}
+
+/* Constrain the venue list grid to the same width and side padding */
+#venue-list {
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--content-hpad);
+  padding-right: var(--content-hpad);
+  box-sizing: content-box; /* keep width separate from padding */
+}
+
+/* Optional utility: apply to a wrapper (e.g., the section) to align headings too */
+.section-max {
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--content-hpad);
+  padding-right: var(--content-hpad);
+}
+
+/* About Section */
+.about-section {
+  background: #fff;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 15px;
+  max-width: 900px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.about-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.about-section p {
+  color: #555;
+  margin-bottom: 30px;
+}
+.features {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.feature {
+  flex: 1 1 250px;
+  margin: 20px;
+}
+.feature img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+.feature h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.feature p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Footer */
+footer {
+  background: #800000;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+footer h3 {
+  margin: 0;
+  font-size: 20px;
+}
+footer p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+footer small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.qris-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* ====== APPENDED FROM dashboard.blade.php <style> (theme + card styles) ====== */
+/* Theme variables inspired by beranda_baru.html */
+:root{
+  --rose:#F8E9EE;
+  --rose-2:#F4DCE5;
+  --wine:#7A0C2E;
+  --blush:#E08BA3;
+  --gold:#C6A560;
+  --text:#3A2B2B;
+  --white:#ffffff;
+  --card:#fff7fa;
+  --success:#2e7d32;
+  --danger:#c62828;
+  --shadow: 0 10px 30px rgba(122,12,46,.12);
+  --radius: 18px;
+  --content-max: 1200px;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1000px 500px at 100% -10%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(255,255,255,.6), transparent 60%),
+    linear-gradient(180deg, var(--rose) 0%, var(--rose-2) 100%);
+  background-attachment: fixed;
+}
+
+/* Header styled like translucent navbar */
+.header-wedd{
+  position:sticky; top:0; z-index:20;
+  background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.35));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(198,165,96,.2);
+}
+.header-grid{
+  max-width:var(--content-max); margin:0 auto; padding:16px 20px; display:grid; grid-template-columns:1fr; row-gap:12px;
+}
+.brand{ font-family:"Great Vibes", cursive; font-size:28px; color:var(--wine); }
+.btn.btn-primary, .btn.btn-outline-secondary{ border-radius:999px; font-weight:600; box-shadow: var(--shadow); }
+
+/* Search pill */
+.search-wrap .search-input{ display:flex; align-items:center; gap:8px; background:var(--white); border-radius:999px; padding:8px; box-shadow: var(--shadow); border:1px solid rgba(198,165,96,.35); }
+.search-wrap .input-group-text{ background:transparent; border:none; color:var(--wine); }
+.search-wrap .form-control{ border:none; box-shadow:none; }
+
+/* Filter chips */
+.filter-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.btn-filter{ border:none; padding:10px 14px; border-radius:999px; cursor:pointer; font-weight:600; background:transparent; color:var(--wine); border:1.5px solid var(--wine); box-shadow:var(--shadow); }
+.chip{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid rgba(198,165,96,.35); box-shadow: var(--shadow); font-weight:500; cursor:pointer; }
+.chip.active{ outline:2px solid var(--wine); }
+
+/* Section wrapper */
+.section-max{ max-width:var(--content-max); margin: 0 auto; padding: 0 20px; }
+
+/* Section title like beranda */
+.section-max > h2{ font-family:"Great Vibes", cursive; font-size:46px; color:var(--wine); margin:26px 0 14px; text-align:center; }
+
+/* Grid layout for cards - follow Bootstrap sizing like adminpanel */
+/* no custom grid override */
+#venue-list{ margin:0; }
+
+/* Venue card -> romantic card style */
+.venue-card{ position:relative; background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow: var(--shadow); border:1px solid rgba(198,165,96,.25); transition: transform .25s ease, box-shadow .25s ease; }
+.venue-card:hover{ transform: translateY(-4px); box-shadow: 0 16px 40px rgba(122,12,46,.16); }
+.venue-card img{ width:100%; height:170px; object-fit:cover; display:block; }
+.venue-card .p-3{ padding:14px 14px 16px !important; }
+
+/* Floral corners */
+.venue-card::before, .venue-card::after{
+  content:""; position:absolute; width:110px; height:110px; pointer-events:none; opacity:.17; filter: drop-shadow(0 6px 8px rgba(122,12,46,.08));
+  background: radial-gradient(circle at 30% 30%, var(--blush), transparent 60%);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 C45 15,20 20,15 35 C10 50,25 60,22 75 C20 88,35 95,48 100 L0 100 L0 0 Z"/></svg>') no-repeat center / contain;
+}
+.venue-card::before{ left:-4px; top:-4px; }
+.venue-card::after{ right:-4px; bottom:-4px; transform: rotate(180deg); }
+
+/* Rating as ribbon */
+.venue-card .rating-badge{ position:absolute; top:12px; left:12px; background: linear-gradient(90deg, var(--wine), var(--blush)); color:#fff; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:6px; box-shadow: var(--shadow); }
+
+/* Typography + badges */
+.venue-card h5{ font-weight:700; font-size:18px; margin-bottom:6px; }
+.venue-card .text-muted{ opacity:.85; }
+.venue-card .badge{ font-size:0.78rem; padding:6px 8px; border-radius:999px; background:#fff; color:var(--text); border:1px solid rgba(198,165,96,.35); }
+
+/* Booking button */
+.btn-booking{ border:none; padding:10px 14px; border-radius:999px; cursor:pointer; font-weight:600; background:var(--wine); color:#fff; box-shadow:var(--shadow); }
+
+/* About & footer */
+.about-section{ max-width:var(--content-max); margin:36px auto 14px; background: rgba(255,255,255,.6); border:1px solid rgba(198,165,96,.25); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); text-align:center; }
+.about-section h2{ font-family:"Great Vibes", cursive; color:var(--wine); margin-bottom:6px; }
+.about-section .features{ display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:18px; margin-top:12px; }
+footer{ text-align:center; padding:30px 20px 50px; opacity:.7; }
+
+/* Animations */
+@keyframes rise { from { opacity:0; transform: translateY(12px);} to { opacity:1; transform:none; } }
+.venue-card{ animation: rise .5s ease both; }
+
+/* Small tweaks */
+@media (max-width:768px){
+  .section-max > h2{ font-size:38px; }
+  .venue-card img{ height:150px; }
+}
+
+/* ====== APPENDED FROM footer <style> (social styles) ====== */
+/* Footer social icon styles (scoped) */
+footer .social-link { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:8px; background: rgba(122,12,46,0.06); transition: transform .12s ease, background .12s ease; }
+
+/* New: item wrapper with label to the right */
+/* Left-align social items and labels */
+footer .social-column { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+footer .social-item { display:flex; align-items:center; gap:10px; justify-content:flex-start; }
+footer .social-label { display:none; color:#fff; text-align:left; }
+footer .social-label .text-muted { opacity:0.85; color:rgba(255,255,255,0.85); }
+
+/* On small screens keep them horizontal and hide labels */
+@media (max-width:768px) {
+  footer .social-column { flex-direction:row; align-items:center; justify-content:flex-start; }
+  footer .social-link { width:44px; height:44px; }
+  footer .social-item { gap:6px; }
+  footer .social-label { display:none; }
+}
+
+/* On medium+ screens show label next to icon */
+@media (min-width:769px) {
+  footer .social-label { display:block; }
+  footer .social-item { background: transparent; padding:6px 8px; border-radius:999px; }
+  footer .social-item .social-link { width:40px; height:40px; }
+  footer .social-label { text-align:left; }
+}
+
+/* Instagram - gradient background */
+footer .social-link.instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: #fff; }
+footer .social-link.instagram:hover { background: linear-gradient(45deg, #bc1888 0%,#cc2366 25%,#dc2743 50%,#e6683c 75%,#f09433 100%); transform: translateY(-3px); }
+
+/* Facebook - blue */
+footer .social-link.facebook { background: #1877f2; color: #fff; }
+footer .social-link.facebook:hover { background: #166fe5; transform: translateY(-3px); }
+
+/* TikTok - black */
+footer .social-link.tiktok { background: #000000; color: #fff; }
+footer .social-link.tiktok:hover { background: #333333; transform: translateY(-3px); }
+
+/* WhatsApp - green */
+footer .social-link.whatsapp { background: #25d366; color: #fff; }
+footer .social-link.whatsapp:hover { background: #20ba5a; transform: translateY(-3px); }
+
+/* Copyright text - white */
+footer small.text-muted { color: #fff !important; }
